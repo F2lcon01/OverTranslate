@@ -57,6 +57,7 @@ public static class LocalizationService
     public const string Japanese           = "ja";
     public const string Korean             = "ko";
     public const string Russian            = "ru";
+    public const string Arabic             = "ar";
 
     /// <summary>The languages offered in settings, in the order they are listed.</summary>
     /// <remarks>
@@ -75,6 +76,7 @@ public static class LocalizationService
         new(Japanese,           "日本語",   "S.Lang.Japanese",           "Japanese"),
         new(Korean,             "한국어",   "S.Lang.Korean",             "Korean"),
         new(Russian,            "Русский",  "S.Lang.Russian",            "Russian"),
+        new(Arabic,             "العربية",  "S.Lang.Arabic",             "Arabic"),
     ];
 
     /// <summary>The dictionary each language is served by, and the set of languages that exist.</summary>
@@ -122,6 +124,8 @@ public static class LocalizationService
         [English]            = "Segoe UI Variable Text, Segoe UI, Microsoft JhengHei UI, Sans-Serif",
         [Japanese]           = "Segoe UI Variable Text, Segoe UI, Yu Gothic UI, Meiryo UI, Sans-Serif",
         [Korean]             = "Segoe UI Variable Text, Segoe UI, Malgun Gothic, Sans-Serif",
+        // Segoe UI Variable Text has no Arabic glyphs; Segoe UI does, so it leads here.
+        [Arabic]             = "Segoe UI, Tahoma, Sans-Serif",
     };
 
     /// <summary>
@@ -226,6 +230,9 @@ public static class LocalizationService
         // whichever font the app started in.
         Application.Current.Resources["AppFont"] = new FontFamily(
             Fonts.TryGetValue(language, out var font) ? font : Fonts[English]);
+
+        // Right to left for Arabic, left to right otherwise. Every window, in one place.
+        InterfaceDirection.Apply(language);
 
         LanguageChanged?.Invoke(null, EventArgs.Empty);
     }

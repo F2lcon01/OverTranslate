@@ -67,6 +67,9 @@ internal sealed class AnnotationTextEditor : Window
         _keepOnPress = keepOnPress;
 
         SetResourceReference(TitleProperty, "S.Window.AnnotationTextEditor");
+        // Placed over the capture in screen coordinates: keeps its direction in a right-to-left
+        // interface (see InterfaceDirection).
+        FlowDirection = System.Windows.FlowDirection.LeftToRight;
         WindowStyle   = WindowStyle.None;
         ResizeMode    = ResizeMode.NoResize;
         AllowsTransparency = true;
